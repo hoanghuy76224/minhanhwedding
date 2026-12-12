@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Quản trị · Minh Đức &amp; Minh Anh</title><style>*{box-sizing:border-box}body{margin:0}
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Quản trị · Minh Đức &amp; Minh Anh</title><meta property="og:type" content="website"><meta property="og:title" content="Quản trị · Thiệp Cưới Minh Đức &amp; Minh Anh"><meta property="og:description" content="03.01.2027 · Trang quản trị thiệp cưới"><meta property="og:image" content="https://minhanhwedding.khunglongcon.com/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://minhanhwedding.khunglongcon.com/admin"><style>*{box-sizing:border-box}body{margin:0}
 .admin-root{display:none;position:fixed;inset:0;z-index:10001;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f5f0e6;color:#2a2219;font-family:'Open Sans',system-ui,sans-serif;cursor:auto}
 .admin-root.on{display:block}
 body.adm-on{overflow:hidden!important}
@@ -468,7 +468,7 @@ body.adm-on{overflow:hidden!important}
     var sum=function(a){return a.reduce(function(s,x){return s+n(x);},0);};
     var inv=invLoad();
     var names={}; rs.forEach(function(x){ names[sideOf(x)+'|'+norm(x.invitedAs)]=1; names[sideOf(x)+'|'+norm(x.guestName)]=1; });
-    var replied=inv.filter(function(it){ return names[SIDE+'|'+norm(it.name)]; }).length;
+    var replied=inv.filter(function(it){ return names[(it.side==='trai'?'trai':'gai')+'|'+norm(it.name)]; }).length;
     var unreplied=inv.length-replied;
 
     document.getElementById('qkStats').innerHTML=
@@ -573,7 +573,7 @@ body.adm-on{overflow:hidden!important}
     ALL.forEach(function(x){ rows.push([x.guestName||'',x.invitedAs||'',sideLb(x),x.attend||'',yes(x)?n(x):0,x.wish||'',fmtDate(x.createdAt)]); });
     var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
     var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    a.download='khach-moi-truc-hung.csv'; document.body.appendChild(a); a.click(); a.remove();
+    a.download='khach-moi-minh-duc-minh-anh.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
 
   /* ===== link mời: tạo + lưu lại danh sách ===== */
@@ -590,7 +590,7 @@ body.adm-on{overflow:hidden!important}
     var names={}; ALL.filter(function(x){return x.attend;}).forEach(function(x){ names[sideOf(x)+'|'+norm(x.invitedAs)]=1; names[sideOf(x)+'|'+norm(x.guestName)]=1; });
     var h='<div class="qk-saved-hd"><span>Đã tạo '+a.length+' link</span><button class="qk-mini" id="admCopyAll">Chép tất cả</button></div>';
     a.forEach(function(it,i){
-      var r=names[SIDE+'|'+norm(it.name)];
+      var r=names[(it.side==='trai'?'trai':'gai')+'|'+norm(it.name)];
       h+='<div class="qk-si"><div class="nm"><b>'+esc(it.name)+'</b><span>'+((it.side==='trai')?'Nhà trai':'Nhà gái')+'</span><span>'+esc(it.link)+'</span></div>'+
          '<span class="qk-tag '+(r?'yes':'nr')+'">'+(r?'Đã trả lời':'Chưa trả lời')+'</span>'+
          '<button class="qk-mini" data-c="'+i+'">Chép</button><button class="qk-mini x" data-x="'+i+'">Xoá</button></div>';
@@ -607,11 +607,12 @@ body.adm-on{overflow:hidden!important}
     var button=this, out=document.getElementById('admLinkOut');
     button.disabled=true; button.textContent='Đang tạo…'; out.classList.remove('on');
     try{
-      var u=new URL(location.origin+location.pathname); u.pathname='/'; u.searchParams.set('guest',name.slice(0,80)); u.searchParams.set('side',document.getElementById('admGuestSide').value); var link=u.href, invitation={name:name.slice(0,80),link:link};
+      var guestSide=document.getElementById('admGuestSide').value;
+      var u=new URL(location.origin+location.pathname); u.pathname='/'; u.searchParams.set('guest',name.slice(0,80)); u.searchParams.set('side',guestSide); var link=u.href, invitation={name:name.slice(0,80),link:link};
       document.getElementById('admLinkText').textContent=link; out.classList.add('on');
       document.getElementById('admCopyLink').onclick=function(){ copyText(link,this,'Sao chép'); };
       var a=invLoad().filter(function(it){ return it.name!==invitation.name; });
-      a.unshift({name:invitation.name, side:SIDE, link:link, at:Date.now()}); invSave(a);
+      a.unshift({name:invitation.name, side:guestSide, link:link, at:Date.now()}); invSave(a);
       document.getElementById('admGuestFor').value=''; render();
     } catch(error){ alert(error.message || 'Chưa tạo được link, vui lòng thử lại.'); }
     finally{ button.disabled=false; button.textContent='Tạo link'; }
@@ -779,7 +780,7 @@ body.adm-on{overflow:hidden!important}
     GIFTS.forEach(function(g){ rows.push([g.name||'',g.amount||0,g.side||'',g.group||'',g.method||'',g.note||'']); });
     var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
     var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    a.download='so-tien-mung-truc-hung.csv'; document.body.appendChild(a); a.click(); a.remove();
+    a.download='so-tien-mung-minh-duc-minh-anh.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
   if(KEY) openBook();
 
@@ -787,19 +788,19 @@ body.adm-on{overflow:hidden!important}
   var FB={
     'Trang trọng':[
       "Kính thưa quý ông bà, cô chú, anh chị cùng toàn thể bạn bè gần xa,\nNgày 03.01.2027 đã khép lại, nhưng những khoảnh khắc ấm áp mà mọi người dành cho vợ chồng con sẽ còn ở lại mãi. Thay mặt hai bên gia đình, Minh Đức & Minh Anh xin gửi lời tri ân sâu sắc đến tất cả mọi người đã không quản đường xa, dành thời gian quý báu đến chung vui, gửi gắm những lời chúc phúc và tình cảm chân thành.\nChúng con xin cảm ơn ba mẹ hai bên, những người đã dành cả cuộc đời để vun đắp nên ngày hôm nay của chúng con.\nTrong lúc đón tiếp không tránh khỏi điều sơ suất, kính mong mọi người rộng lòng lượng thứ. Kính chúc quý vị luôn dồi dào sức khoẻ, bình an và hạnh phúc. 🤍",
-      "Có những ngày đi qua rất nhanh, nhưng sẽ ở lại trong lòng rất lâu.\nNgày 10.01 vừa qua, khi Minh Đức & Minh Anh chính thức nên duyên vợ chồng, chúng con đã được nhìn thấy những gương mặt thân thương nhất. Ông bà, cô chú, anh chị, bạn bè, đồng nghiệp, có người đi cả chặng đường dài chỉ để có mặt trong khoảnh khắc ấy.\nCon xin cảm ơn ba mẹ đã nuôi dưỡng, tảo tần, và hôm nay trao cho chúng con một khởi đầu trọn vẹn. Cảm ơn tất cả mọi người vì từng lời chúc, từng cái nắm tay, từng ánh mắt mừng vui.\nVợ chồng con xin hứa sẽ thương yêu, nâng đỡ nhau đi hết đoạn đường phía trước để không phụ tấm lòng của mọi người. Kính chúc quý vị luôn mạnh khoẻ và an yên. 🤍"
+      "Có những ngày đi qua rất nhanh, nhưng sẽ ở lại trong lòng rất lâu.\nNgày 03.01 vừa qua, khi Minh Đức & Minh Anh chính thức nên duyên vợ chồng, chúng con đã được nhìn thấy những gương mặt thân thương nhất. Ông bà, cô chú, anh chị, bạn bè, đồng nghiệp, có người đi cả chặng đường dài chỉ để có mặt trong khoảnh khắc ấy.\nCon xin cảm ơn ba mẹ đã nuôi dưỡng, tảo tần, và hôm nay trao cho chúng con một khởi đầu trọn vẹn. Cảm ơn tất cả mọi người vì từng lời chúc, từng cái nắm tay, từng ánh mắt mừng vui.\nVợ chồng con xin hứa sẽ thương yêu, nâng đỡ nhau đi hết đoạn đường phía trước để không phụ tấm lòng của mọi người. Kính chúc quý vị luôn mạnh khoẻ và an yên. 🤍"
     ],
     'Ấm áp':[
-      'Cảm ơn mọi người đã đến, đã chúc, đã cười cùng tụi mình trong ngày 10.01 vừa rồi. 💍\nNhìn lại ảnh mới thấy mình được thương nhiều như vậy. Tụi mình sẽ giữ những lời chúc ấy thật kỹ, sống thật tốt để không phụ lòng mọi người.\nThương lắm! Minh Đức & Minh Anh',
+      'Cảm ơn mọi người đã đến, đã chúc, đã cười cùng tụi mình trong ngày 03.01 vừa rồi. 💍\nNhìn lại ảnh mới thấy mình được thương nhiều như vậy. Tụi mình sẽ giữ những lời chúc ấy thật kỹ, sống thật tốt để không phụ lòng mọi người.\nThương lắm! Minh Đức & Minh Anh',
       'Một ngày dài mà trôi qua nhanh quá. Cảm ơn ba mẹ hai bên đã lo cho tụi con từng chút, cảm ơn họ hàng, anh chị em và bạn bè đã có mặt, người ở xa thì gửi lời chúc, gửi quà về.\nTừ hôm nay tụi mình chính thức là một nhà rồi. ❤️'
     ],
     'Vui vẻ':[
-      'Chính thức hết ế! 🎉\nCảm ơn cả nhà đã tới quẩy cùng Minh Đức & Minh Anh hôm 10.01. Đồ ăn hết, rượu hết, chỉ có tình cảm mọi người là còn nguyên. Ai chưa kịp chụp hình với cô dâu chú rể thì hẹn cà phê bù nha!',
+      'Chính thức hết ế! 🎉\nCảm ơn cả nhà đã tới quẩy cùng Minh Đức & Minh Anh hôm 03.01. Đồ ăn hết, rượu hết, chỉ có tình cảm mọi người là còn nguyên. Ai chưa kịp chụp hình với cô dâu chú rể thì hẹn cà phê bù nha!',
       'Đám cưới xong rồi, giờ mới có thời gian ngồi đọc lại hết lời chúc. Cảm ơn mọi người nhiều nha, vui không tả nổi! Ai có ảnh đẹp nhớ gửi tụi mình xin với nha 📸'
     ],
     'Ngắn gọn':[
       'Cảm ơn mọi người đã đến chung vui cùng Minh Đức & Minh Anh. Thương nhiều! 🤍',
-      '03.01.2027 ✨ Cảm ơn tất cả mọi người vì một ngày thật trọn vẹn. Trúc & Hùng'
+      '03.01.2027 ✨ Cảm ơn tất cả mọi người vì một ngày thật trọn vẹn. Minh Đức & Minh Anh'
     ]
   };
   var MSG={
