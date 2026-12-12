@@ -122,6 +122,7 @@ body.adm-on{overflow:hidden!important}
 .qk-saved-hd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#8c7a78;margin-bottom:6px;gap:8px;flex-wrap:wrap}
 .qk-si{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed #f1e7e3}
 .qk-si:last-child{border-bottom:0}
+.qk-saved .qk-si{flex-wrap:wrap}.qk-saved .qk-si .nm{flex:1 0 60%}
 .qk-si .nm{flex:1;min-width:0}.qk-si .nm b{display:block;font-size:14px}
 .qk-si .nm span{display:block;font-size:11.5px;color:#9a8886;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qk-mini{font-size:12px;padding:6px 10px;border-radius:9px;border:1px solid #b23a52;background:#fff;color:#b23a52;cursor:pointer;font-family:inherit;white-space:nowrap}
@@ -222,9 +223,24 @@ body.adm-on{overflow:hidden!important}
               <select id="admGuestSide" style="padding:10px 12px;border:1px solid #eadfda;border-radius:12px;background:#fff;font:inherit;color:#2b2326"><option value="gai">Khách nhà gái</option><option value="trai">Khách nhà trai</option></select>
               <button class="qk-btn solid" id="admMkLink">Tạo link</button>
             </div>
+            <div class="row" style="margin-top:8px;align-items:center">
+              <select id="invXh" aria-label="Xưng hô" style="padding:10px 12px;border:1px solid #eadfda;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#2b2326"></select>
+              <select id="invVoice" aria-label="Giọng lời mời" style="padding:10px 12px;border:1px solid #eadfda;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#2b2326"><option value="than">Thân mật</option><option value="le">Lễ phép</option><option value="trang">Trang trọng</option></select>
+              <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="invPlus" style="flex:none;min-width:0;width:18px;height:18px"> Mời cả vợ/chồng</label>
+            </div>
+            <details style="margin-top:10px;font-size:13px">
+              <summary style="cursor:pointer;color:#b23a52">Sửa mẫu lời mời (theo giọng đang chọn)</summary>
+              <div class="qk-note" style="margin:6px 0">Giữ nguyên các chữ trong ngoặc vuông: [tên] [khách] [mình] [cả nhà] [link]. Sửa xong tự lưu trên máy này.</div>
+              <textarea id="invTpl" rows="12" style="width:100%;padding:10px 12px;border:1px solid #eadfda;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#2b2326"></textarea>
+              <button type="button" class="qk-mini" id="invTplReset">Về mẫu gốc</button>
+            </details>
+            <div class="qk-out" id="admMsgOut">
+              <textarea id="admMsgText" rows="14" style="width:100%;padding:10px 12px;border:1px solid #eadfda;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#2b2326"></textarea>
+              <button type="button" class="qk-btn solid" id="admCopyMsg" style="margin-top:8px">Chép lời mời</button>
+            </div>
             <div class="qk-out" id="admLinkOut">
               <div class="qk-lk" id="admLinkText"></div>
-              <button class="qk-btn" id="admCopyLink" style="margin-top:8px">Sao chép</button>
+              <button class="qk-btn" id="admCopyLink" style="margin-top:8px">Chép riêng link</button>
             </div>
             <div class="qk-saved" id="admSaved"></div>
           </div>
@@ -253,7 +269,7 @@ body.adm-on{overflow:hidden!important}
           <div class="qk-note" id="admSigCnt" style="margin-bottom:10px"></div>
           <div id="admSigBody"><div class="qk-empty">Đang tải…</div></div>
         </div>
-        <div class="qk-pane" id="qkGd" data-t="gd"><div class="qk-invite"><h3>Tổng quan</h3><p>Xem số khách sẽ đến, không đến. Bấm ↻ để tải hồi âm mới.</p></div><div class="qk-invite"><h3>Khách mời</h3><p>Nhập tên khách, chọn nhà gái hoặc nhà trai, bấm Tạo link rồi Sao chép để gửi. Lọc danh sách và Xuất CSV ở bên dưới.</p></div><div class="qk-invite"><h3>Lời chúc</h3><p>Đọc lời nhắn khách gửi từ thiệp.</p></div><div class="qk-invite"><h3>Tiền mừng</h3><p>Mật khẩu sổ ban đầu là tienmung, nên đổi ngay trong mục Đổi mật khẩu sổ. Nhập tên, số tiền rồi bấm Lưu.</p></div><div class="qk-invite"><h3>Cảm ơn</h3><p>Chọn mẫu lời cảm ơn, sửa theo ý rồi sao chép để đăng hoặc nhắn.</p></div><div class="qk-invite"><h3>Checklist</h3><p>Đánh dấu việc đã chuẩn bị trước ngày cưới.</p></div></div>
+        <div class="qk-pane" id="qkGd" data-t="gd"><div class="qk-invite"><h3>Tổng quan</h3><p>Xem số khách sẽ đến, không đến. Bấm ↻ để tải hồi âm mới.</p></div><div class="qk-invite"><h3>Khách mời</h3><p>Chọn xưng hô và giọng lời mời, tick nếu mời cả vợ chồng, nhập tên khách kèm cách gọi (vd Anh Huy) rồi bấm Tạo link. Xem lại lời mời rồi bấm Chép lời mời để dán qua Zalo, Messenger. Muốn đổi câu chữ thì mở Sửa mẫu lời mời. Khách đã chép sẽ có dấu ✓. Lọc danh sách và Xuất CSV ở bên dưới.</p></div><div class="qk-invite"><h3>Lời chúc</h3><p>Đọc lời nhắn khách gửi từ thiệp.</p></div><div class="qk-invite"><h3>Tiền mừng</h3><p>Mật khẩu sổ ban đầu là tienmung, nên đổi ngay trong mục Đổi mật khẩu sổ. Nhập tên, số tiền rồi bấm Lưu.</p></div><div class="qk-invite"><h3>Cảm ơn</h3><p>Chọn mẫu lời cảm ơn, sửa theo ý rồi sao chép để đăng hoặc nhắn.</p></div><div class="qk-invite"><h3>Checklist</h3><p>Đánh dấu việc đã chuẩn bị trước ngày cưới.</p></div></div>
 <div class="qk-pane" id="qkGf" data-t="gf">
           <div class="qk-invite" id="gfLock">
             <h3>Sổ tiền mừng</h3>
@@ -584,6 +600,66 @@ body.adm-on{overflow:hidden!important}
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ b.textContent='Đã chép ✓'; setTimeout(function(){b.textContent=label;},1500); })
       .catch(function(){ prompt('Chép:',t); });
   }
+  /* ===== lời mời kèm link ===== */
+  var XH={anh:['anh','em','vợ chồng anh','than'],chi:['chị','em','vợ chồng chị','than'],ban:['bạn','mình','vợ chồng bạn','than'],cau:['cậu','tớ','vợ chồng cậu','than'],co:['cô','con','cô chú','le'],chu:['chú','con','cô chú','le'],bac:['bác','con','hai bác','le']};
+  var TPL={
+    than:'Hello [tên] ❤️\n\nLâu rồi tụi [mình] chưa có dịp gặp [khách]. Dù ai cũng bận với cuộc sống riêng, [mình] vẫn luôn trân trọng những người đã từng đồng hành cùng [mình] nè :3\n\nHôm nay [mình] muốn chia sẻ một tin vui là tụi [mình] sắp về chung một nhà. [mình] xin phép gửi [khách] thiệp cưới online trước, rất mong [cả nhà] sẽ đến chung vui cùng tụi [mình] nha!\n\n💌 [link]\n\nNếu sắp xếp được thời gian, [khách] nhắn [mình] một tiếng và gửi tụi [mình] lời chúc trên thiệp nhen. [mình] sẽ ghé gửi thiệp cưới đến tận tay [khách] sau nè.\n\nCảm ơn [khách] đã dành thời gian đọc những dòng này. Hẹn gặp [cả nhà] nhé! ❤️',
+    le:'Dạ [mình] chào [tên] ạ.\n\nTụi [mình] xin báo tin vui là tụi [mình] sắp tổ chức đám cưới. [mình] xin phép gửi [khách] thiệp cưới online trước, kính mời [cả nhà] đến dự và chung vui cùng gia đình tụi [mình] ạ.\n\n💌 [link]\n\n[mình] sẽ ghé gửi thiệp tận tay [khách] sau ạ. Sự có mặt của [cả nhà] là niềm vui rất lớn của tụi [mình]. [mình] cảm ơn [khách] ạ ❤️',
+    trang:'[mình] chào [tên],\n\nTụi [mình] sắp tổ chức lễ cưới và trân trọng kính mời [cả nhà] đến chung vui. [mình] xin gửi trước thiệp cưới online để [khách] tiện xem thời gian và địa điểm:\n\n💌 [link]\n\nRất mong [khách] sắp xếp được thời gian tham dự. [mình] cảm ơn [khách].'
+  };
+  var TPL_KEY='hn_invite_tpl';
+  function $i(id){ return document.getElementById(id); }
+  function tplAll(){ try{ return JSON.parse(localStorage.getItem(TPL_KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function tplGet(v){ return tplAll()[v] || TPL[v]; }
+  function buildMsg(it){
+    var x=XH[it.xh]||XH.anh;
+    var ten=it.name.replace(/^(Anh|Chị|Bạn|Cậu|Cô|Chú|Bác)(?=\s)/,function(w){ return w.toLowerCase(); });
+    var v={'[tên]':ten,'[khách]':x[0],'[mình]':x[1],'[cả nhà]':it.plus?x[2]:x[0]};
+    var t=tplGet(it.voice||x[3]).replace(/\[(tên|khách|mình|cả nhà)\]/g,function(k){ return v[k]; });
+    t=t.replace(/(^|\n|[.!?]\s+)(\p{Ll})/gu,function(m,a,c){ return a+c.toUpperCase(); });
+    return t.split('[link]').join(it.link);
+  }
+  function copyMsg(text,b,label,done){
+    function ok(){ b.textContent='Đã chép ✓'; setTimeout(function(){b.textContent=label;},1500); if(done) done(); }
+    function old(){
+      var t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0,text.length);
+      var r=false; try{ r=document.execCommand('copy'); }catch(e){} t.remove();
+      if(r) ok(); else { showMsg(text); $i('admMsgText').select(); alert('Máy không cho chép tự động. Nhấn giữ vào lời mời rồi chọn Sao chép.'); }
+    }
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok,old); else old();
+  }
+  function showMsg(text){ $i('admMsgText').value=text; $i('admMsgOut').classList.add('on'); }
+  function markSent(used){
+    var a=invLoad(); a.forEach(function(it){ if(it.link===used.link){ it.sent=true; it.xh=used.xh; it.voice=used.voice; it.plus=used.plus; } }); invSave(a);
+    setTimeout(invRender,1600);
+  }
+  var current=null;
+  function preview(it){
+    current=it; showMsg(buildMsg(it));
+    $i('admCopyMsg').onclick=function(){ copyMsg($i('admMsgText').value,this,'Chép lời mời',function(){ markSent(it); }); };
+  }
+  function picked(){ return {xh:$i('invXh').value, voice:$i('invVoice').value, plus:$i('invPlus').checked}; }
+  function refresh(){
+    $i('invTpl').value=tplGet($i('invVoice').value);
+    if(!current) return;
+    preview(Object.assign({},current,picked()));
+  }
+  $i('invXh').innerHTML=Object.keys(XH).map(function(k){ return '<option value="'+k+'">'+XH[k][1]+' mời '+XH[k][0]+'</option>'; }).join('');
+  $i('invXh').onchange=function(){ $i('invVoice').value=XH[this.value][3]; refresh(); };
+  $i('invVoice').onchange=refresh;
+  $i('invPlus').onchange=refresh;
+  $i('invTpl').oninput=function(){
+    var all=tplAll(); all[$i('invVoice').value]=this.value;
+    try{ localStorage.setItem(TPL_KEY,JSON.stringify(all)); }catch(e){}
+    if(current) preview(current);
+  };
+  $i('invTplReset').onclick=function(){
+    var all=tplAll(); delete all[$i('invVoice').value];
+    try{ localStorage.setItem(TPL_KEY,JSON.stringify(all)); }catch(e){}
+    refresh();
+  };
+  $i('invTpl').value=tplGet('than');
   function invRender(){
     var a=invLoad(), box=document.getElementById('admSaved');
     if(!a.length){ box.innerHTML='<div class="qk-note">Link đã tạo sẽ được lưu ở đây (trên máy này).</div>'; return; }
@@ -593,10 +669,15 @@ body.adm-on{overflow:hidden!important}
       var r=names[(it.side==='trai'?'trai':'gai')+'|'+norm(it.name)];
       h+='<div class="qk-si"><div class="nm"><b>'+esc(it.name)+'</b><span>'+((it.side==='trai')?'Nhà trai':'Nhà gái')+'</span><span>'+esc(it.link)+'</span></div>'+
          '<span class="qk-tag '+(r?'yes':'nr')+'">'+(r?'Đã trả lời':'Chưa trả lời')+'</span>'+
-         '<button class="qk-mini" data-c="'+i+'">Chép</button><button class="qk-mini x" data-x="'+i+'">Xoá</button></div>';
+         '<button class="qk-mini" data-m="'+i+'">'+(it.sent?'Chép lại ✓':'Lời mời')+'</button><button class="qk-mini" data-c="'+i+'">Link</button><button class="qk-mini x" data-x="'+i+'">Xoá</button></div>';
     });
     box.innerHTML=h;
-    box.querySelectorAll('[data-c]').forEach(function(b){ b.onclick=function(){ copyText(a[+b.dataset.c].link,b,'Chép'); }; });
+    box.querySelectorAll('[data-c]').forEach(function(b){ b.onclick=function(){ copyText(a[+b.dataset.c].link,b,'Link'); }; });
+    box.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+      var it=a[+b.dataset.m];
+      if(!it.xh){ preview(Object.assign(it,picked())); $i('admMsgOut').scrollIntoView({block:'center'}); return; }
+      copyMsg(buildMsg(it),b,b.textContent,function(){ markSent(it); });
+    }; });
     box.querySelectorAll('[data-x]').forEach(function(b){ b.onclick=function(){ var arr=invLoad(); arr.splice(+b.dataset.x,1); invSave(arr); render(); }; });
     document.getElementById('admCopyAll').onclick=function(){
       copyText(a.map(function(it){ return it.name+' ('+((it.side==='trai')?'nhà trai':'nhà gái')+'): '+it.link; }).join('\n'), this, 'Chép tất cả');
@@ -612,7 +693,7 @@ body.adm-on{overflow:hidden!important}
       document.getElementById('admLinkText').textContent=link; out.classList.add('on');
       document.getElementById('admCopyLink').onclick=function(){ copyText(link,this,'Sao chép'); };
       var a=invLoad().filter(function(it){ return it.name!==invitation.name; });
-      a.unshift({name:invitation.name, side:guestSide, link:link, at:Date.now()}); invSave(a);
+      var item=Object.assign({name:invitation.name, side:guestSide, link:link, at:Date.now()},picked()); a.unshift(item); invSave(a); preview(item);
       document.getElementById('admGuestFor').value=''; render();
     } catch(error){ alert(error.message || 'Chưa tạo được link, vui lòng thử lại.'); }
     finally{ button.disabled=false; button.textContent='Tạo link'; }
