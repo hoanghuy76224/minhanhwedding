@@ -44,7 +44,17 @@ window.WEDDING_CONFIG = {
     'assets/images/photo-15.webp'
   ],
   rsvpOn:true,rsvpCloud:true,rsvpEndpoint:'',rsvpCfg:{count:true,more:false},
-  wishesOn:false,musicOn:true,musicSrc:'/assets/audio/yes-i-do.mp3',giftOn:false,gifts:[],
+  wishesOn:false,musicOn:true,musicSrc:'/assets/audio/yes-i-do.mp3',
+  giftOn:true,
+  gifts:[
+    {
+      label:'Mừng cưới Nhà trai · Chú rể Minh Đức',
+      bank:'TPBank',
+      account:'02353421501',
+      holder:'NGUYEN MINH DUC',
+      qrImage:'assets/images/qr-nhatrai.webp'
+    }
+  ],
   guestLabel:'Quý gia đình',guestSide:'trai',
   theme:{pal:'hong'},
   cy:{

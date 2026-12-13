@@ -34,3 +34,10 @@
 .cy-cover .cy-nm .cy-w2{font-size:.78em}
 .cy-thanks .cy-sig{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.25em;white-space:nowrap;font-size:clamp(24px,8.4vw,40px)}
 .cy-thanks .cy-sig *{display:inline;font-size:1em;margin:0}
+
+/* Pink-themed gift modal & crisp QR display */
+.gift-item{border-bottom:1px solid #EBD5D9}
+.gift-item:last-child{border-bottom:0;padding-bottom:4px}
+.gift-item img{width:230px;border-radius:12px;box-shadow:0 8px 22px rgba(86,44,54,.14);margin:12px auto}
+.gift-item b{font-variant-numeric:lining-nums;letter-spacing:.05em}
+.gift-item button{border-color:#B8828B;color:#5B1F28;margin-top:8px;font-weight:600}

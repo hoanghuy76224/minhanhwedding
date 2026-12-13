@@ -59,6 +59,8 @@ def build_variant(out_rel, title, canonical_url, override_js=''):
 
 bride_override = """
 window.WEDDING_CONFIG.guestSide = 'gai';
+window.WEDDING_CONFIG.giftOn = false;
+window.WEDDING_CONFIG.gifts = [];
 window.WEDDING_CONFIG.timeline = [
   {time:'09:00',title:'Lễ Vu Quy'},
   {time:'10:45',title:'Đón khách'},

@@ -94,7 +94,7 @@
     const ov=document.createElement('div');ov.className='modal-overlay';
     const gifts=(c.gifts||[]).filter(g=>g&&(g.account||g.qrImage));
     ov.innerHTML='<section class="gift-dialog" role="dialog" aria-modal="true" aria-labelledby="gift-title"><button type="button" class="gift-close" aria-label="Đóng">×</button><h2 id="gift-title">Hộp mừng cưới</h2>'+
-      (gifts.length?gifts.map((g,i)=>'<div class="gift-item"><b>'+esc(g.label||'Mừng cưới')+'</b>'+(g.qrImage&&/^assets\/[\w/.-]+$/.test(g.qrImage)?'<img src="'+esc(g.qrImage)+'" alt="Mã QR mừng cưới">':'')+'<span>'+esc(g.bank||'')+'</span><b>'+esc(g.account||'')+'</b><span>'+esc(g.holder||'')+'</span>'+(g.account?'<button type="button" data-copy="'+i+'">Sao chép số tài khoản</button>':'')+'</div>').join(''):'<p>Sự hiện diện của bạn là món quà quý giá nhất.</p><p>Thông tin mừng cưới sẽ được gia đình cập nhật sau.</p>')+'</section>';
+      (gifts.length?gifts.map((g,i)=>'<div class="gift-item"><b>'+esc(g.label||'Mừng cưới')+'</b>'+(g.qrImage&&/^assets\/[\w/.-]+$/.test(g.qrImage)?'<img src="'+esc(phSrc(g.qrImage))+'" alt="Mã QR mừng cưới">':'')+'<span>'+esc(g.bank||'')+'</span><b>'+esc(g.account||'')+'</b><span>'+esc(g.holder||'')+'</span>'+(g.account?'<button type="button" data-copy="'+i+'">Sao chép số tài khoản</button>':'')+'</div>').join(''):'<p>Sự hiện diện của bạn là món quà quý giá nhất.</p><p>Thông tin mừng cưới sẽ được gia đình cập nhật sau.</p>')+'</section>';
     const close=()=>{document.removeEventListener('keydown',giftClose);ov.remove();previousFocus?.focus();};
     giftClose=e=>{
       if(e.key==='Escape')close();

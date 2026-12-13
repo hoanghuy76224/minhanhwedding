@@ -224,6 +224,11 @@
       "path": "assets/images/photo-15.webp",
       "bytes": 31564,
       "sha256": "7ec1f81eb8bb1a3e9fdbfd1302e066529ef7e5d1ae55a610d2fa473758c69263"
+    },
+    {
+      "path": "assets/images/qr-nhatrai.webp",
+      "bytes": 71754,
+      "sha256": "11a1404559f829dadcb95e4a803ae0271ab0e779e647071f525c1baf0000e1c4"
     }
   ]
 }
