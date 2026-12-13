@@ -689,7 +689,7 @@ body.adm-on{overflow:hidden!important}
     button.disabled=true; button.textContent='Đang tạo…'; out.classList.remove('on');
     try{
       var guestSide=document.getElementById('admGuestSide').value;
-      var u=new URL(location.origin+location.pathname); u.pathname='/'; u.searchParams.set('guest',name.slice(0,80)); u.searchParams.set('side',guestSide); var link=u.href, invitation={name:name.slice(0,80),link:link};
+      var u=new URL(location.origin+location.pathname); u.pathname=guestSide==='gai'?'/nhagai':'/nhatrai'; u.searchParams.set('guest',name.slice(0,80)); var link=u.href, invitation={name:name.slice(0,80),link:link};
       document.getElementById('admLinkText').textContent=link; out.classList.add('on');
       document.getElementById('admCopyLink').onclick=function(){ copyText(link,this,'Sao chép'); };
       var a=invLoad().filter(function(it){ return it.name!==invitation.name; });

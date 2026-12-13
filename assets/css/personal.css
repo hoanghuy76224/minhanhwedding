@@ -1,20 +1,23 @@
-/* Personalization for Minh Duc & Minh Anh (Thien Nga Xanh). */
-.preview-badge{position:fixed;bottom:14px;left:14px;z-index:9999;padding:5px 12px;border-radius:999px;background:rgba(44,67,94,.86);color:#f7f2e9;font:600 12px/1.2 'Cormorant Garamond',serif;letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(24,40,60,.22);pointer-events:none}
+/* Personalization for Minh Duc & Minh Anh (Thien Nga Hong). */
+.preview-badge{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;padding:5px 14px;border-radius:999px;background:rgba(91,31,40,.86);color:#f7f2e9;font:600 12px/1.2 'Cormorant Garamond',serif;letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(86,44,54,.24);pointer-events:none;white-space:nowrap}
 .cy-recipient{position:absolute;left:15%;right:15%;bottom:12%;z-index:6;text-align:center;color:#f7f2e9;font:italic 500 18px/1.7 'Cormorant Garamond',serif;text-shadow:0 2px 8px rgba(var(--cShR),.75)}.cy-recipient b{font-style:normal;font-size:20px;letter-spacing:.05em}.cy-stage.cy-go .cy-recipient{opacity:0;transition:opacity .3s}
-.cy-fam .cy-family-address{font-size:14px;line-height:1.5;margin-top:10px;color:#5c6878}
+.cy-fam .cy-family-address{font-size:14px;line-height:1.5;margin-top:10px;color:#785c63}
 .cy-cnm{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.25em;white-space:nowrap}
 .cy-cnm span{font-size:clamp(26px,8.2cqi,40px);white-space:nowrap;max-width:100%;line-height:1.2}
 .cy-cnm small{font:600 18px/1.2 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--cB2);text-transform:uppercase}
-.cy-ceremony-label{font:600 15px/1.5 'Cormorant Garamond',serif;text-transform:uppercase;color:#3c5675;max-width:28ch;margin:28px auto 0}
+.cy-ceremony-label{font:600 15px/1.55 'Cormorant Garamond',serif;text-transform:uppercase;letter-spacing:.05em;color:#8a525d;max-width:100%;margin:28px auto 0}
 .cy-party-invite{margin:0 auto 28px}
+.cy-evdt{font-variant-numeric:lining-nums}
 .cy-event-detail{font:600 16px/1.4 'Cormorant Garamond',serif;text-transform:uppercase;color:var(--cB2);margin:6px 0}
 .cy-h2{max-width:100%}
-.cy-opt span{min-height:44px}
+.cy-opts-2{grid-template-columns:1fr 1fr}
+.cy-opt span{min-height:44px;display:flex;align-items:center;justify-content:center}
 .cy-f{font-size:14px;letter-spacing:.12em}
 .cy-opt span,.cy-inp{font-size:18px}
 .cy-submit{font-size:15px}
 .cy-wh small,.cy-kk,.cy-kick{font-size:13px}
 .cy-by{font-size:17px}
+.cy-count-wrap.is-hidden{display:none}
 
 /* Keep faces visible and show the original colors throughout the album. */
 .cy-alb .cy-ph,.cy-alb0 .cy-ph{aspect-ratio:auto}

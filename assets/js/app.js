@@ -3,11 +3,13 @@
   'use strict';
   const c = window.WEDDING_CONFIG;
   const params = new URLSearchParams(location.search);
+  const rawInvited = ((params.get('guest') || params.get('to') || '').replace(/_/g,' ').trim()).slice(0,80);
   const o = {
     mode: 'clone', cyIntro: !matchMedia('(prefers-reduced-motion: reduce)').matches,
-    guestLabel: ((params.get('guest') || params.get('to') || c.guestLabel || 'Quý gia đình').replace(/_/g,' ')).slice(0,80),
+    invitedAs: rawInvited,
+    guestLabel: rawInvited || c.guestLabel || 'Quý gia đình',
     guestSide: ['trai','gai'].includes(params.get('side')) ? params.get('side') : c.guestSide,
-    wishes: [], rsvpCfg: c.rsvpCfg, invHead:'Kính gửi',
+    wishes: [], rsvpCfg: c.rsvpCfg, invHead:'Trân trọng kính mời',
   };
   const STORAGE = 'dino-minhanh-rsvps-v1';
   const read = () => { try {return JSON.parse(localStorage.getItem(STORAGE)||'[]');} catch {return [];} };
@@ -52,16 +54,24 @@
   const form=$('#rsvp-form');
   if(form){
     $('#rsvp-name').required=true;
-    $('#rsvp-msg-in').required=true;
+    const countWrap=$('#rsvp-count-wrap',form);
+    const syncAttend=()=>{
+      const a=($('input[name="attend"]:checked',form)||{}).value||'co';
+      if(countWrap)countWrap.classList.toggle('is-hidden',a==='khong');
+    };
+    $$('input[name="attend"]',form).forEach(r=>r.addEventListener('change',syncAttend));
+    syncAttend();
     const note=document.createElement('small');note.className='local-note';
-    if(!c.rsvpEndpoint&&!c.rsvpCloud){note.textContent='Lời chúc được lưu trên trình duyệt này.';form.appendChild(note);}
+    if(!c.rsvpEndpoint&&!c.rsvpCloud){note.textContent='Thông tin xác nhận được lưu trên trình duyệt này.';form.appendChild(note);}
     form.addEventListener('submit',async e=>{
       e.preventDefault();const status=$('.rsvp-msg',form);
       const nameVal=$('#rsvp-name').value.trim();
       const msgVal=$('#rsvp-msg-in').value.trim();
-      if(!nameVal){status.textContent='Bạn vui lòng điền tên.';$('#rsvp-name').focus();return;}
-      if(!msgVal){status.textContent='Bạn vui lòng nhập lời chúc.';$('#rsvp-msg-in').focus();return;}
-      const record={id:crypto.randomUUID(),name:nameVal.slice(0,80),side:String(o.guestSide||''),attend:'co',count:1,kids:0,group:'',req:[],note:'',message:msgVal.slice(0,500),createdAt:Date.now()};
+      const attendVal=($('input[name="attend"]:checked',form)||{}).value||'co';
+      const sideVal=($('input[name="side"]:checked',form)||{}).value||String(o.guestSide||'trai');
+      const countVal=attendVal==='co'?Math.max(1,parseInt(($('input[name="count"]:checked',form)||{}).value||'1',10)||1):0;
+      if(!nameVal){status.textContent='Bạn vui lòng điền họ tên.';$('#rsvp-name').focus();return;}
+      const record={id:crypto.randomUUID(),name:nameVal.slice(0,80),invitedAs:o.invitedAs||'',side:sideVal,attend:attendVal,count:countVal,kids:0,group:'',req:[],note:'',message:msgVal.slice(0,500),createdAt:Date.now()};
       const button=$('button[type="submit"]',form);button.disabled=true;
       try{
         if(c.rsvpCloud){await window.saveWeddingReply(record);}
@@ -71,8 +81,8 @@
         }
         if(!c.rsvpCloud){const list=read();list.push(record);localStorage.setItem(STORAGE,JSON.stringify(list));renderWishes();}
         $('#rsvp-msg-in').value='';
-        status.textContent=(c.rsvpCloud||c.rsvpEndpoint)?'Đã gửi lời chúc. Cảm ơn bạn!':'Đã lưu lời chúc trên trình duyệt này. Cảm ơn bạn!';
-      }catch{status.textContent='Chưa gửi được lời chúc. Bạn vui lòng thử lại.';}
+        status.textContent=(c.rsvpCloud||c.rsvpEndpoint)?'Đã gửi xác nhận tham dự. Cảm ơn bạn!':'Đã lưu xác nhận trên trình duyệt này. Cảm ơn bạn!';
+      }catch{status.textContent='Chưa gửi được xác nhận. Bạn vui lòng thử lại.';}
       finally{button.disabled=false;}
     });
   }

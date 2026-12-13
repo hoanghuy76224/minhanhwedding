@@ -38,18 +38,34 @@ function mapLink(e){if(e.mapUrl&&/^https:\/\//i.test(e.mapUrl))return e.mapUrl;r
 function gcal(c,e){const s=evStart(e);if(!s||s+3*36e5<Date.now())return '';const f=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent((e.name||'Lễ cưới')+' · '+nm(c.groom,'')+' & '+nm(c.bride,''))+'&dates='+f(s)+'/'+f(s+3*36e5)+'&location='+encodeURIComponent([e.venue,e.address].filter(Boolean).join(', '))+'&details='+encodeURIComponent('Thiệp mời cưới của '+nm(c.groom,'')+' & '+nm(c.bride,''));}
 function hasGift(c,o){if(c&&c.giftOn===false)return false;return o.mode!=='live'||(c.gifts||[]).some(g=>g&&String(g.account||'').replace(/\D/g,'').length>=6);}
 function wishesHTML(list){if(!list.length)return '<p class="wish-empty">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc.</p>';return list.slice(0,40).map(w=>'<div class="wish"><p>'+esc(w.message)+'</p><small>'+esc(w.name)+(sideName(w.side)?' · khách '+sideName(w.side).toLowerCase():'')+'</small></div>').join('');}
-const RSVP_SKIN={"cy": {"kind": "chips", "p": "cy", "form": "cy-form", "f": "cy-f", "inp": "cy-inp", "fs": "cy-fs", "opts": "cy-opts", "opt": "cy-opt", "more": "cy-more", "chips": "cy-chips", "chip": "cy-chip", "ta": "cy-inp", "submit": "cy-submit", "submitHTML": "<span>Gửi lời chúc</span>", "req": true, "t": {"name": "Tên của bạn", "msg": "Lời chúc", "msgPh": "Gửi đôi lời chúc tới cô dâu chú rể"}}};
+const RSVP_SKIN={"cy": {"kind": "chips", "p": "cy", "form": "cy-form", "f": "cy-f", "inp": "cy-inp", "fs": "cy-fs", "opts": "cy-opts", "opt": "cy-opt", "more": "cy-more", "chips": "cy-chips", "chip": "cy-chip", "ta": "cy-inp", "submit": "cy-submit", "submitHTML": "<span>Gửi xác nhận</span>", "req": true, "t": {"name": "Họ tên khách mời", "namePh": "Nhập họ tên của bạn", "attend": "Xác nhận tham dự", "count": "Số lượng người tham dự", "side": "Khách mời của", "msg": "Lời chúc (không bắt buộc)", "msgPh": "Gửi đôi lời chúc tới cô dâu chú rể"}}};
 const RSVP_GROUPS=[['friend','Bạn bè'],['family','Gia đình'],['colleague','Đồng nghiệp']],RSVP_REQS=[['vegetarian','Ăn chay'],['allergy','Dị ứng món ăn']];
 function rsvpShared(o,K){
   K=K||RSVP_SKIN.cy;const R=K.req?'<em>*</em>':'';
-  const nameIn='<input'+(K.inp?' class="'+K.inp+'"':'')+' type="text" name="name" id="rsvp-name" value="'+esc(o.guestLabel||'')+'" maxlength="80" autocomplete="name" spellcheck="false" autocapitalize="words">';
-  const T=Object.assign({name:'Tên của bạn',msg:'Lời chúc',msgPh:'Gửi đôi lời chúc tới cô dâu chú rể'},K.t||{});
+  const T=Object.assign({name:'Họ tên khách mời',namePh:'Nhập họ tên của bạn',attend:'Xác nhận tham dự',count:'Số lượng người tham dự',side:'Khách mời của',msg:'Lời chúc',msgPh:'Gửi đôi lời chúc tới cô dâu chú rể'},K.t||{});
+  const initName=o.invitedAs||'';
+  const sideDef=o.guestSide==='gai'?'gai':'trai';
+  const nameIn='<input'+(K.inp?' class="'+K.inp+'"':'')+' type="text" name="name" id="rsvp-name" value="'+esc(initName)+'" placeholder="'+esc(T.namePh)+'" maxlength="80" autocomplete="name" spellcheck="false" autocapitalize="words">';
   const L=(f,t,req)=>'<label class="'+K.f+'" for="'+f+'">'+t+(req?R:'')+'</label>';
   const ta=K.ta||K.inp;
+  const attendHTML='<fieldset class="'+K.fs+'"><legend class="'+K.f+'">'+T.attend+R+'</legend><div class="'+K.opts+'">'
+    +'<label class="'+K.opt+'"><input type="radio" name="attend" value="co" checked><span>Sẽ tham dự</span></label>'
+    +'<label class="'+K.opt+'"><input type="radio" name="attend" value="khong"><span>Rất tiếc không thể tham dự</span></label>'
+    +'</div></fieldset>';
+  const countHTML='<fieldset class="'+K.fs+' cy-count-wrap" id="rsvp-count-wrap"><legend class="'+K.f+'">'+T.count+'</legend><div class="'+K.chips+'">'
+    +[1,2,3,4,5].map(n=>'<label class="'+K.chip+'"><input type="radio" name="count" value="'+n+'"'+(n===1?' checked':'')+'><span>'+n+(n===5?'+':'')+'</span></label>').join('')
+    +'</div></fieldset>';
+  const sideHTML='<fieldset class="'+K.fs+'"><legend class="'+K.f+'">'+T.side+R+'</legend><div class="'+K.opts+' cy-opts-2">'
+    +'<label class="'+K.opt+'"><input type="radio" name="side" value="trai"'+(sideDef==='trai'?' checked':'')+'><span>Nhà trai</span></label>'
+    +'<label class="'+K.opt+'"><input type="radio" name="side" value="gai"'+(sideDef==='gai'?' checked':'')+'><span>Nhà gái</span></label>'
+    +'</div></fieldset>';
   let h='<div id="rsvp-box"><form class="'+K.form+'" id="rsvp-form" novalidate>';
   h+=L('rsvp-name',T.name,1)+nameIn
-    +L('rsvp-msg-in',T.msg,1)+'<textarea class="'+ta+'" name="message" id="rsvp-msg-in" rows="4" maxlength="500" placeholder="'+esc(T.msgPh)+'"></textarea>'
-    +'<button class="'+K.submit+'" type="submit">'+(K.submitHTML||'Gửi lời chúc')+'</button><p class="rsvp-msg" role="status"></p></form></div>';
+    +attendHTML
+    +countHTML
+    +sideHTML
+    +L('rsvp-msg-in',T.msg,0)+'<textarea class="'+ta+'" name="message" id="rsvp-msg-in" rows="3" maxlength="500" placeholder="'+esc(T.msgPh)+'"></textarea>'
+    +'<button class="'+K.submit+'" type="submit">'+(K.submitHTML||'Gửi xác nhận')+'</button><p class="rsvp-msg" role="status"></p></form></div>';
   return h;
 }
 const Music={audio:null,

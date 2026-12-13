@@ -39,9 +39,10 @@ const Cygne=(()=>{
   /* ---- cover: watercolour, script names, the toile bow, music ---- */
   function cover(c,d,o){
     const p=d.p0,e=d.e0,hm=String(e.time||'').match(/^(\d{1,2}):(\d{2})$/),nk=Math.min(1,8.2/Math.max(d.g.length,d.b.length,1));
+    const n1=c.guestSide==='gai'?d.b:d.g,n2=c.guestSide==='gai'?d.g:d.b;
     return '<!--§cover--><section class="isec cy-cover" aria-label="Bìa thiệp">'+FEATH(5)
       +'<p class="cy-kick"><span>'+esc(d.A.kicker||'Thiệp mời cưới')+'</span></p>'
-      +'<h1 class="cy-nm" style="--nk:'+nk.toFixed(2)+'"><span class="cy-w1">'+esc(d.g)+'</span><i class="cy-w2">&amp;</i><span class="cy-w3">'+esc(d.b)+'</span></h1>'
+      +'<h1 class="cy-nm" style="--nk:'+nk.toFixed(2)+'"><span class="cy-w1">'+esc(n1)+'</span><i class="cy-w2">&amp;</i><span class="cy-w3">'+esc(n2)+'</span></h1>'
       +'<p class="cy-date">'+(p?'<span>'+esc(WD[p.wd])+'</span><b>'+dmy(p)+'</b><span>'+(hm?pad(+hm[1])+':'+hm[2]:'')+'</span>':'<b>Ngày cưới</b>')+'</p>'
       +(!(c.cy&&c.cy.hideCoverWhere)&&(city(e)||e.venue)?'<p class="cy-where">'+esc([e.venue,city(e)].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '))+'</p>':'')
       +'<i class="cy-veil cy-vl" aria-hidden="true"></i><i class="cy-veil cy-vr" aria-hidden="true"></i>'
@@ -54,11 +55,15 @@ const Cygne=(()=>{
     const gp=c.groomParents||{},bp=c.brideParents||{},e=(c.events||[])[c.invitationEvent||0]||d.e0,p=parseD(e.date);
     const fam=(lbl,q)=>(q.father||q.mother)?'<div class="cy-fam"><span>'+lbl+'</span>'+(q.father?'<p>Ông '+esc(q.father)+'</p>':'')+(q.mother?'<p>Bà '+esc(q.mother)+'</p>':'')+(q.address?'<p class="cy-family-address">'+esc(q.address)+'</p>':'')+'</div>':'';
     const hasF=gp.father||gp.mother||bp.father||bp.mother;const hm=String(e.time||'').match(/^(\d{1,2}):(\d{2})$/);
+    const isBrideSide=c.guestSide==='gai';
+    const famsHTML=isBrideSide?(fam('Nhà gái',bp)+fam('Nhà trai',gp)):(fam('Nhà trai',gp)+fam('Nhà gái',bp));
+    const c1=isBrideSide?(c.fullBride||d.b):(c.fullGroom||d.g);
+    const c2=isBrideSide?(c.fullGroom||d.g):(c.fullBride||d.b);
     return '<!--§invite--><section class="isec cy-sec cy-invite" aria-label="Lời mời"><div class="cy-in">'
       +'<p class="cy-script rv">'+esc(o.invHead||'Trân trọng kính mời')+'</p><p class="cy-guest rv">'+esc(o.guestLabel||'Quý khách')+'</p>'
       +'<p class="cy-lead rv">'+esc(String(c.invitation||'').trim()||(d.fill?CY_SAMPLE.invitation:DEFAULT_INVITE))+'</p>'
-      +(hasF?'<div class="cy-fams rv">'+fam('Nhà trai',gp)+fam('Nhà gái',bp)+'</div>':'')
-      +'<p class="cy-cnm rv"><span>'+esc(c.fullGroom||d.g)+'</span><small>&amp;</small><span>'+esc(c.fullBride||d.b)+'</span></p><p class="cy-ceremony-label rv">Lễ thành hôn được tổ chức tại</p>'
+      +(hasF?'<div class="cy-fams rv">'+famsHTML+'</div>':'')
+      +'<p class="cy-cnm rv"><span>'+esc(c1)+'</span><small>&amp;</small><span>'+esc(c2)+'</span></p><p class="cy-ceremony-label rv">Lễ thành hôn<br>được tổ chức vào hồi</p>'
       +(p?'<div class="cy-wh rv"><div><small>'+esc(WD[p.wd])+'</small>'+(hm?'<small>'+pad(+hm[1])+':'+hm[2]+'</small>':'')+'</div><b>'+pad(p.d)+'</b><div><small>Tháng '+pad(p.m)+'</small><small>'+p.y+'</small></div></div>'
         +'<p class="cy-lunar rv">'+esc(lunarText(e.date))+'</p>':'')
       +(e.venue?'<p class="cy-cv rv">'+esc(e.venue)+'</p>':'')+(e.address?'<p class="cy-ca rv">'+esc(e.address)+'</p>':'')+'<i class="cy-swans rv" role="img" aria-label="Đôi thiên nga ghép thành trái tim"></i></div></section>';
@@ -102,7 +107,7 @@ const Cygne=(()=>{
     const tabs=L.length>1?'<div class="cy-tabs" role="tablist">'+L.map((e,i)=>'<button type="button" role="tab" class="cy-tab'+(i?'':' on')+'" aria-selected="'+(i?'false':'true')+'" data-cy-map="'+i+'" data-q="'+q(e)+'" data-m="'+m(e)+'" data-u="'+esc(mapLink(e))+'">'+esc(e.name||('Sự kiện '+(i+1)))+'</button>').join('')+'</div>':'';
     const box=!L.length?'':live?'<div class="cy-mapbox"><iframe class="cy-ifr" title="Bản đồ đến '+esc(L[0].venue||L[0].address)+'" src="https://www.google.com/maps?q='+m(L[0])+'&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
       :'<div class="cy-mapbox cy-plan">'+PLAN+'</div>';
-    return '<!--§events--><section class="isec cy-sec cy-events" aria-label="Thời gian và địa điểm"><i class="cy-fl cy-fl1" aria-hidden="true"></i><i class="cy-fl cy-fl2" aria-hidden="true"></i><div class="cy-in">'+head('Trân trọng kính mời','Chung vui cùng gia đình')+'<p class="cy-lead cy-party-invite rv">Đến dự bữa tiệc chung vui cùng gia đình chúng tôi tại</p>'
+    return '<!--§events--><section class="isec cy-sec cy-events" aria-label="Thời gian và địa điểm"><i class="cy-fl cy-fl1" aria-hidden="true"></i><i class="cy-fl cy-fl2" aria-hidden="true"></i><div class="cy-in">'+head('Trân trọng kính mời','Quý khách')+'<p class="cy-lead cy-party-invite rv">Đến dự bữa tiệc chung vui cùng gia đình chúng tôi</p>'
       +'<div class="cy-evs">'+d.evs.map((e,i)=>{const q2=parseD(e.date),gc=gcal(c,e),s=' '+strip(String(e.name||'')).toLowerCase()+' ',party=/tiec|party|dinner|an /.test(s)||(i%2===1&&!/le /.test(s));
         return '<article class="cy-card cy-ev rv">'+ico(party?'glass':'rings','cy-evi')+'<h3 class="cy-evn">'+esc(e.name||('Sự kiện '+(i+1)))+'</h3>'
           +(e.time?'<p class="cy-evt">'+esc(e.time)+'</p>':'')+(q2?'<p class="cy-evdt">'+esc(WD[q2.wd])+' · '+pad(q2.d)+'.'+pad(q2.m)+'.'+q2.y+'</p>':'')
@@ -137,8 +142,9 @@ const Cygne=(()=>{
   }
   function rsvp(c,d,o){
     if(!c.rsvpOn)return '';
-    return '<!--§rsvp--><section class="isec cy-sec cy-band cy-rsvp" id="cy-rsvp" aria-label="Gửi lời chúc"><div class="cy-in">'+head('Sổ lưu bút','Lời chúc phúc',true)
-      +'<div class="cy-card cy-form-w rv"><p class="cy-by">Gửi đôi lời chúc phúc tới<br>'+esc(d.g)+' &amp; '+esc(d.b)+'</p>'
+    const n1=c.guestSide==='gai'?d.b:d.g,n2=c.guestSide==='gai'?d.g:d.b;
+    return '<!--§rsvp--><section class="isec cy-sec cy-band cy-rsvp" id="cy-rsvp" aria-label="Xác nhận tham dự"><div class="cy-in">'+head('Xác nhận tham dự','Phúc đáp &amp; lời chúc',true)
+      +'<div class="cy-card cy-form-w rv"><p class="cy-by">Xác nhận tham dự và gửi lời chúc tới<br>'+esc(n1)+' &amp; '+esc(n2)+'</p>'
       +''+rsvpShared(Object.assign({},o,{rsvpCfg:o.rsvpCfg||c.rsvpCfg||{}}),RSVP_SKIN.cy)+'</div></div>'+LACE+'</section>';
   }
   function gift(c,d,o){
@@ -153,9 +159,10 @@ const Cygne=(()=>{
   }
   function thanks(c,d){
     const p=d.p0;
+    const n1=c.guestSide==='gai'?d.b:d.g,n2=c.guestSide==='gai'?d.g:d.b;
     return '<!--§thanks--><section class="isec cy-sec cy-band cy-thanks" aria-label="Lời cảm ơn">'+FEATH(5)+'<div class="cy-in"><i class="cy-swan1 rv" role="img" aria-label="Đôi thiên nga"></i><p class="cy-thscr rv">Cảm ơn</p>'
       +'<p class="cy-thx rv">'+esc(d.A.thanks||'Cảm ơn bạn đã dành thời gian đọc tấm thiệp nhỏ này. Thật hạnh phúc nếu được đón bạn trong ngày vui của chúng mình.')+'</p>'
-      +'<p class="cy-sig rv"><span>'+esc(d.g)+'</span><i>&amp;</i><span>'+esc(d.b)+'</span></p>'+(p?'<p class="cy-thd rv">'+dmy(p)+'</p>':'')+'</div></section>';
+      +'<p class="cy-sig rv"><span>'+esc(n1)+'</span><i>&amp;</i><span>'+esc(n2)+'</span></p>'+(p?'<p class="cy-thd rv">'+dmy(p)+'</p>':'')+'</div></section>';
   }
   function article(c,o){
     const t=TPL[c.template]||TPL.cygne;const d=data(c,o);const V=x=>typeof vidSection==='function'?vidSection(c,o,x):'';
@@ -166,8 +173,9 @@ const Cygne=(()=>{
   /* the opener: a four-flap envelope of embossed blue paper filling the screen */
   function env(c,o){
     const d=data(c,o);
+    const n1=c.guestSide==='gai'?d.b:d.g,n2=c.guestSide==='gai'?d.g:d.b;
     const flap=(s)=>'<span class="cy-flap cy-f-'+s+'" aria-hidden="true"><span class="cy-fx"><i class="cy-ff"></i><i class="cy-fb"></i></span></span>';
-    return '<div class="cy-stage" id="env-stage" role="dialog" data-look="'+esc(d.lk)+'" aria-label="Thiệp mời của '+esc(d.g)+' và '+esc(d.b)+'">'
+    return '<div class="cy-stage" id="env-stage" role="dialog" data-look="'+esc(d.lk)+'" aria-label="Thiệp mời của '+esc(n1)+' và '+esc(n2)+'">'
       +'<i class="cy-bg" aria-hidden="true"></i><div class="cy-recipient">Kính gửi<br><b>'+esc(o.guestLabel||'Quý gia đình')+'</b></div><div class="cy-env">'
       +'<i class="cy-pocket" aria-hidden="true"></i>'
       +'<span class="cy-card0" aria-hidden="true"><span class="cy-c0k">'+esc(d.A.kicker||'Thiệp mời cưới')+'</span><i class="cy-c0s"></i></span>'

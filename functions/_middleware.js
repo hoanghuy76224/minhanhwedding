@@ -18,7 +18,10 @@ export async function onRequest(context) {
 
   if (!guest) return res;
 
-  const ogTitle = `Kính gửi ${guest} · Thiệp Cưới Minh Đức &amp; Minh Anh`;
+  const couple = url.pathname.startsWith("/nhagai")
+    ? "Minh Anh &amp; Minh Đức"
+    : "Minh Đức &amp; Minh Anh";
+  const ogTitle = `Kính gửi ${guest} · Thiệp Cưới ${couple}`;
   let html = await res.text();
   html = html.replace(
     /<meta property="og:title" content="[^"]*">/,

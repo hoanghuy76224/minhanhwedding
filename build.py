@@ -24,20 +24,55 @@ og_img = ImageOps.fit(og_img, (1200, 630), method=Image.Resampling.LANCZOS, cent
 og_img.save(root/'og.jpg', quality=90, optimize=True)
 
 css='\n'.join(embed_css(root/'assets/css'/f) for f in ['fonts.css','base.css','cygne.css','personal.css'])
-js='\n'.join((root/p).read_text(encoding='utf-8') for p in ['config.js','assets/js/shared.js','assets/js/cygne.js','assets/js/cloud.js','assets/js/app.js'])
-# Resolve the configured wedding photos inside the standalone invitation.
-config = (root/'config.js').read_text(encoding='utf-8')
-photo_paths = sorted(set(re.findall(r'assets/images/[\w.-]+\.webp', config)))
+base_config = (root/'config.js').read_text(encoding='utf-8')
+photo_paths = sorted(set(re.findall(r'assets/images/[\w.-]+\.webp', base_config)))
 embedded_photos = {path: data_uri(root/path) for path in photo_paths}
-js = 'const embeddedPhotos=' + json.dumps(embedded_photos) + ';\n' + js
-js=js.replace('</script','<\\/script')
-html='''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thiệp Cưới Minh Đức &amp; Minh Anh</title><meta name="description" content="03.01.2027 · Trân trọng kính mời"><meta name="theme-color" content="#8FAAC4"><meta property="og:type" content="website"><meta property="og:title" content="Thiệp Cưới Minh Đức &amp; Minh Anh"><meta property="og:description" content="03.01.2027 · Trân trọng kính mời"><meta property="og:image" content="https://minhanhwedding.khunglongcon.com/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://minhanhwedding.khunglongcon.com/"><link rel="canonical" href="https://minhanhwedding.khunglongcon.com/"><link rel="icon" href="'''+data_uri(root/'assets/images/cy-swan.webp')+'''">
-<style>'''+css+'''</style></head><body><main id="app"></main><div id="toast" class="toast" role="status"></div><noscript>Vui lòng bật JavaScript để mở thiệp.</noscript><script>'''+js+'''</script></body></html>'''
-# Publish metadata using the custom wedding domain.
-(root/'index.html').write_text(html,encoding='utf-8')
+core_js = '\n'.join((root/p).read_text(encoding='utf-8') for p in ['assets/js/shared.js','assets/js/cygne.js','assets/js/cloud.js','assets/js/app.js'])
+favicon_uri = data_uri(root/'assets/images/cy-swan.webp')
+
+def build_variant(out_rel, title, canonical_url, override_js=''):
+    js = 'const embeddedPhotos=' + json.dumps(embedded_photos) + ';\n' + base_config + '\n' + override_js + '\n' + core_js
+    js = js.replace('</script', '<\\/script')
+    html = (
+        '<!doctype html><html lang="vi"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        f'<title>{title}</title>'
+        '<meta name="description" content="03.01.2027 · Trân trọng kính mời">'
+        '<meta name="theme-color" content="#D8AEB5">'
+        '<meta property="og:type" content="website">'
+        f'<meta property="og:title" content="{title}">'
+        '<meta property="og:description" content="03.01.2027 · Trân trọng kính mời">'
+        '<meta property="og:image" content="https://minhanhwedding.khunglongcon.com/og.jpg?v=3">'
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        f'<meta property="og:url" content="{canonical_url}">'
+        f'<link rel="canonical" href="{canonical_url}">'
+        f'<link rel="icon" href="{favicon_uri}">'
+        f'<style>{css}</style></head><body><main id="app"></main>'
+        '<div id="toast" class="toast" role="status"></div>'
+        '<noscript>Vui lòng bật JavaScript để mở thiệp.</noscript>'
+        f'<script>{js}</script></body></html>'
+    )
+    out_path = root / out_rel
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding='utf-8')
+    print(f'Built {out_rel}: {len(html.encode())} bytes')
+
+bride_override = """
+window.WEDDING_CONFIG.guestSide = 'gai';
+window.WEDDING_CONFIG.timeline = [
+  {time:'09:00',title:'Lễ Vu Quy'},
+  {time:'10:45',title:'Đón khách'},
+  {time:'11:15',title:'Khai tiệc'}
+];
+window.WEDDING_CONFIG.cy.thanks = 'Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Minh Anh & Minh Đức cùng hai bên gia đình trân trọng cảm ơn và hân hạnh đón tiếp!';
+"""
+
+build_variant('index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/')
+build_variant('nhatrai/index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/nhatrai')
+build_variant('nhagai/index.html', 'Thiệp Cưới Minh Anh &amp; Minh Đức', 'https://minhanhwedding.khunglongcon.com/nhagai', bride_override)
+
 manifest=[]
 for p in sorted((root/'assets').rglob('*')):
     if p.is_file() and p.suffix in ['.webp','.ttf']:
         manifest.append({'path':p.relative_to(root).as_posix(),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
 (root/'assets/manifest.json').write_text(json.dumps({'assets':manifest},ensure_ascii=False,indent=2),encoding='utf-8')
-print('Built index.html:',len(html.encode()),'bytes; embedded images and fonts.')

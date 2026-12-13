@@ -17,7 +17,7 @@ window.WEDDING_CONFIG = {
     }
   ],
   invitationEvent:0,
-  invitation:'Hai gia đình trân trọng báo tin Lễ Thành Hôn của hai con',
+  invitation:'Đến chung vui cùng gia đình chúng tôi',
   story:'',
   timeline:[
     {time:'09:00',title:'Đón dâu'},
@@ -44,9 +44,9 @@ window.WEDDING_CONFIG = {
     'assets/images/photo-15.webp'
   ],
   rsvpOn:true,rsvpCloud:true,rsvpEndpoint:'',rsvpCfg:{count:true,more:false},
-  wishesOn:false,musicOn:true,musicSrc:'assets/audio/yes-i-do.mp3',giftOn:false,gifts:[],
+  wishesOn:false,musicOn:true,musicSrc:'/assets/audio/yes-i-do.mp3',giftOn:false,gifts:[],
   guestLabel:'Quý gia đình',guestSide:'trai',
-  theme:{pal:''},
+  theme:{pal:'hong'},
   cy:{
     kicker:'Thiệp mời cưới',
     open:'tap',
