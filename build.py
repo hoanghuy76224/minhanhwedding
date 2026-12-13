@@ -45,7 +45,7 @@ def build_variant(out_rel, title, canonical_url, override_js=''):
         '<meta property="og:image" content="https://minhanhwedding.khunglongcon.com/og.jpg?v=3">'
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
         f'<meta property="og:url" content="{canonical_url}">'
-        f'<link rel="canonical" href="{canonical_url}">'
+        f''
         f'<link rel="icon" href="{favicon_uri}">'
         f'<style>{css}</style></head><body><main id="app"></main>'
         '<div id="toast" class="toast" role="status"></div>'
