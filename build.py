@@ -59,8 +59,8 @@ def build_variant(out_rel, title, canonical_url, override_js=''):
 
 bride_override = """
 window.WEDDING_CONFIG.guestSide = 'gai';
-window.WEDDING_CONFIG.giftOn = false;
-window.WEDDING_CONFIG.gifts = [];
+window.WEDDING_CONFIG.giftOn = true;
+window.WEDDING_CONFIG.gifts = [{label:'Mừng cưới Nhà gái',bank:'VietinBank',account:'105873282350',holder:'HOANG THI MINH',qrImage:'assets/images/qr-nhagai.webp'}];
 window.WEDDING_CONFIG.timeline = [
   {time:'09:00',title:'Lễ Vu Quy'},
   {time:'10:45',title:'Đón khách'},
@@ -71,6 +71,8 @@ window.WEDDING_CONFIG.cy.thanks = 'Sự hiện diện của Quý khách là ni�
 
 build_variant('index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/')
 build_variant('nhatrai/index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/nhatrai')
+bride_override += "embeddedPhotos['assets/images/qr-nhagai.webp']=" + json.dumps(data_uri(root/'assets/images/qr-nhagai.webp')) + ";\n"
+
 build_variant('nhagai/index.html', 'Thiệp Cưới Minh Anh &amp; Minh Đức', 'https://minhanhwedding.khunglongcon.com/nhagai', bride_override)
 
 manifest=[]
