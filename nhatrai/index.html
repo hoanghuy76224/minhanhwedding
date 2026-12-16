@@ -998,7 +998,7 @@ window.saveWeddingReply=async record=>{
     (c.musicOn ? '<button id="fab-music" type="button" aria-pressed="false" aria-label="Bật nhạc nền">'+svg.music+'</button>' : '')+
     (c.rsvpOn ? '<button class="rsvp-shortcut" type="button" aria-label="Gửi lời chúc">'+svg.reply+'</button>' : '')+
     (c.giftOn ? '<button type="button" data-gift aria-label="Mừng cưới">'+svg.gift+'</button>' : '')+'</nav>';
-  $('#app').innerHTML = '<div class="card-stage" style="'+tplVars(TPL.cygne)+'"><div class="preview-badge" aria-label="Bản xem thử">Bản xem thử</div>'+Cygne.env(c,o)+Cygne.article(c,o)+dock+'</div>';
+  $('#app').innerHTML = '<div class="card-stage" style="'+tplVars(TPL.cygne)+'">'+Cygne.env(c,o)+Cygne.article(c,o)+dock+'</div>';
   const fx = Cygne.start($('.card-stage'),o);
   let opened = false;
   const musicButton = $('#fab-music');

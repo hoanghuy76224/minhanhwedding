@@ -30,7 +30,7 @@ embedded_photos = {path: data_uri(root/path) for path in photo_paths}
 core_js = '\n'.join((root/p).read_text(encoding='utf-8') for p in ['assets/js/shared.js','assets/js/cygne.js','assets/js/cloud.js','assets/js/app.js'])
 favicon_uri = data_uri(root/'assets/images/cy-swan.webp')
 
-def build_variant(out_rel, title, canonical_url, override_js=''):
+def build_variant(out_rel, title, canonical_url, override_js='', badge=True):
     js = 'const embeddedPhotos=' + json.dumps(embedded_photos) + ';\n' + base_config + '\n' + override_js + '\n' + core_js
     js = js.replace('</script', '<\\/script')
     html = (
@@ -52,6 +52,8 @@ def build_variant(out_rel, title, canonical_url, override_js=''):
         '<noscript>Vui lòng bật JavaScript để mở thiệp.</noscript>'
         f'<script>{js}</script></body></html>'
     )
+    if not badge:
+        html = html.replace('<div class="preview-badge" aria-label="Bản xem thử">Bản xem thử</div>', '')
     out_path = root / out_rel
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding='utf-8')
@@ -70,7 +72,7 @@ window.WEDDING_CONFIG.cy.thanks = 'Sự hiện diện của Quý khách là ni�
 """
 
 build_variant('index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/')
-build_variant('nhatrai/index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/nhatrai')
+build_variant('nhatrai/index.html', 'Thiệp Cưới Minh Đức &amp; Minh Anh', 'https://minhanhwedding.khunglongcon.com/nhatrai', badge=False)
 bride_override += "embeddedPhotos['assets/images/qr-nhagai.webp']=" + json.dumps(data_uri(root/'assets/images/qr-nhagai.webp')) + ";\n"
 
 build_variant('nhagai/index.html', 'Thiệp Cưới Minh Anh &amp; Minh Đức', 'https://minhanhwedding.khunglongcon.com/nhagai', bride_override)
