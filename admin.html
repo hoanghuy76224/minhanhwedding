@@ -164,7 +164,6 @@ body.adm-on{overflow:hidden!important}
 .ck-add{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid #f1e7e3}
 .ck-add input{flex:1;font-size:15px;padding:9px 12px;border:1px solid #eadfda;border-radius:10px;outline:none;font-family:inherit;min-width:0}
 @media(max-width:400px){.qk-tab{font-size:13px;gap:5px}.qk-tab svg{width:15px;height:15px}}
-#qkSide,#admGuestSide,#admSideFilters{display:none!important}
 .qk-sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:420px){.qk-sig-grid{gap:8px}}
 .qk-sig-card{background:#fff;border:1px solid #efe3de;border-radius:16px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px}
@@ -210,7 +209,7 @@ body.adm-on{overflow:hidden!important}
           <div class="qk-h">Theo trạng thái</div>
           <div class="qk-legend"><span><i style="background:#0e9f6e"></i>Sẽ tham dự</span><span><i style="background:#e5446d"></i>Không tham dự</span><span><i style="background:#d9d2cf"></i>Chưa trả lời</span></div>
           <div class="qk-rows" id="qkRows"></div>
-          <div class="qk-h" style="display:none">Theo bên</div>
+          <div class="qk-h">Theo bên</div>
           <div class="qk-rows" id="qkSide"></div>
         </div>
 
@@ -571,7 +570,7 @@ body.adm-on{overflow:hidden!important}
 
   function setFilter(f){
     filt=f;
-    root.querySelectorAll('.qk-chip').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f')===f); });
+    root.querySelectorAll('#admFilters .qk-chip').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f')===f); });
     render();
   }
   document.getElementById('admSideFilters').addEventListener('click', function(e){
